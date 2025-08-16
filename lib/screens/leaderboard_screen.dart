@@ -15,22 +15,19 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
 
   Widget _buildSegmentLabel({required String text, required bool isSelected}) {
     return Container(
+      alignment: Alignment.center,
       decoration: isSelected
           ? BoxDecoration(
               gradient: LinearGradient(
                 colors: [Color(0xFFDA8BD9), Color(0xFFF3BD6B)],
               ),
-              borderRadius: BorderRadius.circular(18),
             )
-          : BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(18),
-            ),
+          : BoxDecoration(color: const Color.fromRGBO(255, 255, 255, 0.5)),
       child: Text(
         text,
         style: isSelected
-            ? TextStyle(color: Colors.black)
-            : TextStyle(color: Colors.white),
+            ? TextStyle(color: Colors.white)
+            : TextStyle(color: Colors.black),
       ),
     );
   }
@@ -82,8 +79,6 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
                     Padding(
                       padding: const EdgeInsets.only(left: 20, top: 20),
                       child: Container(
-                        // width: 33,
-                        // height: 33,
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
                           color: Color.fromRGBO(185, 129, 148, 0.12),
@@ -116,11 +111,32 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
                 ),
                 Padding(padding: EdgeInsetsGeometry.all(5)),
                 SegmentedButton<Calendar>(
+                  style: ButtonStyle(
+                    padding: WidgetStatePropertyAll(EdgeInsets.all(0)),
+                  ),
                   showSelectedIcon: false,
-                  segments:  <ButtonSegment<Calendar>>[
-                    ButtonSegment(value: Calendar.day, label: _buildSegmentLabel(text: "Day", isSelected: _selected==Calendar.day)),
-                    ButtonSegment(value: Calendar.month, label: _buildSegmentLabel(text: "Month", isSelected: _selected==Calendar.month)),
-                    ButtonSegment(value: Calendar.year, label: _buildSegmentLabel(text: "Year", isSelected: _selected==Calendar.year)),
+                  segments: <ButtonSegment<Calendar>>[
+                    ButtonSegment(
+                      value: Calendar.day,
+                      label: _buildSegmentLabel(
+                        text: "Day",
+                        isSelected: _selected == Calendar.day,
+                      ),
+                    ),
+                    ButtonSegment(
+                      value: Calendar.month,
+                      label: _buildSegmentLabel(
+                        text: "Month",
+                        isSelected: _selected == Calendar.month,
+                      ),
+                    ),
+                    ButtonSegment(
+                      value: Calendar.year,
+                      label: _buildSegmentLabel(
+                        text: "Year",
+                        isSelected: _selected == Calendar.year,
+                      ),
+                    ),
                   ],
                   selected: <Calendar>{_selected},
                   onSelectionChanged: (Set<Calendar> newSelection) {
@@ -129,11 +145,148 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
                     });
                   },
                 ),
+                Padding(padding: EdgeInsetsGeometry.all(30)),
+                Row(
+                  spacing: 5,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    TopThreePlaces(place: 2, height: 140, points: 410),
+                    TopThreePlaces(place: 1, height: 200, points: 430),
+                    TopThreePlaces(place: 3, height: 100, points: 390),
+                  ],
+                ),
+                Container(
+                  width: double.maxFinite,
+                  height: 362,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.only(
+                      topLeft: Radius.circular(30),
+                      topRight: Radius.circular(30),
+                    ),
+                    gradient: LinearGradient(
+                      colors: [Color(0xFFDA8BD9), Color(0xFFF3BD6B)],
+                    ),
+                  ),
+                  child: ListView.builder(
+                    itemExtent: 70,
+                    itemCount: 15,
+                    itemBuilder: (context, index) => Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Padding(
+                          padding: EdgeInsetsGeometry.symmetric(horizontal: 15),
+                        ),
+                        Text(
+                          index < 6 ? '0${index + 4}' : '${index + 4}',
+                          style: TextStyle(
+                            fontSize: 15,
+                            fontWeight: FontWeight.w400,
+                          ),
+                        ),
+                        Padding(
+                          padding: EdgeInsetsGeometry.symmetric(horizontal: 12),
+                        ),
+                        CircleAvatar(child: Icon(Icons.person)),
+                        Padding(
+                          padding: EdgeInsetsGeometry.symmetric(horizontal: 15),
+                        ),
+                        Text(
+                          "Name",
+                          style: TextStyle(
+                            fontSize: 15,
+                            fontWeight: FontWeight.w400,
+                          ),
+                        ),
+                        Padding(
+                          padding: EdgeInsetsGeometry.symmetric(horizontal: 40),
+                        ),
+                        Container(
+                          alignment: Alignment.center,
+                          height: 26,
+                          width: 60,
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(20),
+                            color: Color(0xFFFBECFF),
+                          ),
+                          child: Text(
+                            "200pt",
+                            style: TextStyle(
+                              color: Color(0xFF2B262D),
+                              fontSize: 15,
+                              fontWeight: FontWeight.w400,
+                            ),
+                          ),
+                        ),
+                        Padding(
+                          padding: EdgeInsetsGeometry.symmetric(horizontal: 10),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
               ],
             ),
           ],
         ),
       ),
+    );
+  }
+}
+
+class TopThreePlaces extends StatelessWidget {
+  double height;
+  int place;
+  int points;
+  TopThreePlaces({
+    super.key,
+    required this.height,
+    required this.place,
+    required this.points,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        CircleAvatar(child: Icon(Icons.person)),
+        Padding(padding: EdgeInsetsGeometry.symmetric(vertical: 5)),
+        Container(
+          height: height,
+          width: 68,
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.only(
+              topLeft: Radius.circular(5),
+              topRight: Radius.circular(5),
+            ),
+            color: Color.fromRGBO(223, 131, 191, 0.5),
+            border: BoxBorder.all(color: Color(0xFFDF83BF)),
+          ),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                "$place",
+                style: TextStyle(
+                  fontSize: 30,
+                  fontWeight: FontWeight.w700,
+                  color: Colors.white,
+                ),
+              ),
+              // Padding(padding: EdgeInsetsGeometry.symmetric(vertical: 2)),
+              Text(
+                "$points pt",
+                style: TextStyle(
+                  fontSize: 15,
+                  fontWeight: FontWeight.w500,
+                  color: Colors.white,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ],
     );
   }
 }
