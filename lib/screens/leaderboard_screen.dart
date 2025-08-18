@@ -1,5 +1,119 @@
 import 'package:flutter/material.dart';
+import 'package:quizapp/main.dart';
+import 'package:quizapp/models/scores.dart';
 import 'package:quizapp/widgets/gradientcircle.dart';
+
+List<Scores> scores = [
+  Scores(
+    place: 1,
+    name: "Joana",
+    points: 430,
+    picture: "assets/images/users/image1.jpg",
+  ),
+  Scores(
+    place: 2,
+    name: "Mia",
+    points: 410,
+    picture: "assets/images/users/image2.jpg",
+  ),
+  Scores(
+    place: 3,
+    name: "Jack",
+    points: 390,
+    picture: "assets/images/users/image3.jpg",
+  ),
+  Scores(
+    place: 4,
+    name: "Moni",
+    points: 223,
+    picture: "assets/images/users/image4.jpg",
+  ),
+  Scores(
+    place: 5,
+    name: "Esha",
+    points: 160,
+    picture: "assets/images/users/image5.jpg",
+  ),
+  Scores(
+    place: 6,
+    name: "Kaosar",
+    points: 140,
+    picture: "assets/images/users/image6.jpg",
+  ),
+  Scores(
+    place: 7,
+    name: "Sam",
+    points: 130,
+    picture: "assets/images/users/image7.jpg",
+  ),
+  Scores(
+    place: 8,
+    name: "Sam",
+    points: 130,
+    picture: "assets/images/users/image7.jpg",
+  ),
+  Scores(
+    place: 9,
+    name: "Sam",
+    points: 130,
+    picture: "assets/images/users/image7.jpg",
+  ),
+  Scores(
+    place: 10,
+    name: "Sam",
+    points: 130,
+    picture: "assets/images/users/image7.jpg",
+  ),
+  Scores(
+    place: 11,
+    name: "Sam",
+    points: 130,
+    picture: "assets/images/users/image7.jpg",
+  ),
+  Scores(
+    place: 12,
+    name: "Sam",
+    points: 130,
+    picture: "assets/images/users/image7.jpg",
+  ),
+  Scores(
+    place: 13,
+    name: "Sam",
+    points: 130,
+    picture: "assets/images/users/image7.jpg",
+  ),
+  Scores(
+    place: 14,
+    name: "Sam",
+    points: 130,
+    picture: "assets/images/users/image7.jpg",
+  ),
+  Scores(
+    place: 15,
+    name: "Sam",
+    points: 130,
+    picture: "assets/images/users/image7.jpg",
+  ),
+  Scores(
+    place: 16,
+    name: "Sam",
+    points: 130,
+    picture: "assets/images/users/image7.jpg",
+  ),
+  Scores(
+    place: 17,
+    name: "Sam",
+    points: 130,
+    picture: "assets/images/users/image7.jpg",
+  ),
+  Scores(
+    place: 18,
+    name: "Lisa",
+    points: 110,
+    picture: "assets/images/users/image18.jpg",
+  ),
+];
+
 
 class LeaderboardScreen extends StatefulWidget {
   const LeaderboardScreen({super.key});
@@ -102,7 +216,7 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
                         child: CircleAvatar(
                           radius: 22,
                           backgroundImage: AssetImage(
-                            "assets/images/image1.jpg",
+                            "assets/images/users/image0.jpg",
                           ),
                         ),
                       ),
@@ -168,61 +282,23 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
                       colors: [Color(0xFFDA8BD9), Color(0xFFF3BD6B)],
                     ),
                   ),
-                  child: ListView.builder(
-                    itemExtent: 70,
-                    itemCount: 15,
-                    itemBuilder: (context, index) => Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Padding(
-                          padding: EdgeInsetsGeometry.symmetric(horizontal: 15),
+                  child: Column(
+                    children: [
+                      Expanded(
+                        child: ListView.builder(
+                          itemExtent: 70,
+                          itemCount: scores.length - 4,
+                          itemBuilder: (context, index) =>
+                              LeaderboardRow(index: index),
                         ),
-                        Text(
-                          index < 6 ? '0${index + 4}' : '${index + 4}',
-                          style: TextStyle(
-                            fontSize: 15,
-                            fontWeight: FontWeight.w400,
-                          ),
-                        ),
-                        Padding(
-                          padding: EdgeInsetsGeometry.symmetric(horizontal: 12),
-                        ),
-                        CircleAvatar(child: Icon(Icons.person)),
-                        Padding(
-                          padding: EdgeInsetsGeometry.symmetric(horizontal: 15),
-                        ),
-                        Text(
-                          "Name",
-                          style: TextStyle(
-                            fontSize: 15,
-                            fontWeight: FontWeight.w400,
-                          ),
-                        ),
-                        Padding(
-                          padding: EdgeInsetsGeometry.symmetric(horizontal: 40),
-                        ),
-                        Container(
-                          alignment: Alignment.center,
-                          height: 26,
-                          width: 60,
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(20),
-                            color: Color(0xFFFBECFF),
-                          ),
-                          child: Text(
-                            "200pt",
-                            style: TextStyle(
-                              color: Color(0xFF2B262D),
-                              fontSize: 15,
-                              fontWeight: FontWeight.w400,
-                            ),
-                          ),
-                        ),
-                        Padding(
-                          padding: EdgeInsetsGeometry.symmetric(horizontal: 10),
-                        ),
-                      ],
-                    ),
+                      ),
+                      Divider(color: const Color.fromRGBO(255, 255, 255, 0.5)),
+                      Container(
+                        height: 65,
+                        // alignment: Alignment.center,
+                        child: LeaderboardRow(index: 14),
+                      ),
+                    ],
                   ),
                 ),
               ],
@@ -230,6 +306,65 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
           ],
         ),
       ),
+    );
+  }
+}
+
+class LeaderboardRow extends StatelessWidget {
+  int index;
+  LeaderboardRow({super.key, required this.index});
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        SizedBox(width: 45),
+        SizedBox(
+          width: 40,
+          child: Text(
+            index + 3 < 9
+                ? '0${scores[index + 3].place}'
+                : '${scores[index + 3].place}',
+            style: TextStyle(fontSize: 15, fontWeight: FontWeight.w400),
+          ),
+        ),
+        SizedBox(width: 10),
+        CircleAvatar(
+          backgroundImage: Image.asset(scores[index + 3].picture).image,
+        ),
+        SizedBox(width: 30),
+        Expanded(
+          child: Text(
+            scores[index + 3].name,
+            style: TextStyle(fontSize: 15, fontWeight: FontWeight.w400),
+            overflow: TextOverflow.ellipsis,
+          ),
+        ),
+        SizedBox(width: 80),
+        SizedBox(
+          width: 60,
+          child: Container(
+            alignment: Alignment.center,
+            height: 26,
+            width: 60,
+
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(20),
+              color: Color(0xFFFBECFF),
+            ),
+            child: Text(
+              "${scores[index + 3].points}pt",
+              style: TextStyle(
+                color: Color(0xFF2B262D),
+                fontSize: 15,
+                fontWeight: FontWeight.w400,
+              ),
+            ),
+          ),
+        ),
+        SizedBox(width: 30),
+      ],
     );
   }
 }

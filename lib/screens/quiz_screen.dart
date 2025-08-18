@@ -5,9 +5,56 @@ import 'package:flutter/material.dart';
 import 'package:quizapp/main.dart';
 import 'package:quizapp/models/question.dart';
 import 'package:quizapp/screens/score_screen.dart';
+import 'package:quizapp/services/quizservice.dart';
 import 'package:quizapp/widgets/background.dart';
 import 'package:quizapp/widgets/gradientcircle.dart';
 import 'package:quizapp/widgets/paiting_screen.dart';
+
+List<QuizModel> quiz = [
+  QuizModel(
+    question: "What is Your favorite Color ?",
+    options: [
+      Answer(answer: "Red", isCorrect: true),
+      Answer(answer: "Blue", isCorrect: true),
+      Answer(answer: "Green", isCorrect: false),
+      Answer(answer: "Yellow", isCorrect: false),
+    ],
+  ),
+  QuizModel(
+    question: "What is Your favorite Animal ?",
+    options: [
+      Answer(answer: "Dog", isCorrect: false),
+      Answer(answer: "Cat", isCorrect: false),
+      Answer(answer: "Bird", isCorrect: true),
+      Answer(answer: "Fish", isCorrect: false),
+    ],
+  ),
+  QuizModel(
+    question: "What is Your favorite Brand ?",
+    options: [
+      Answer(answer: "Apple", isCorrect: true),
+      Answer(answer: "Samsung", isCorrect: true),
+      Answer(answer: "Bird", isCorrect: false),
+      Answer(answer: "Fish", isCorrect: false),
+    ],
+  ),
+  QuizModel(
+    question: "What is Your favorite Brand ?",
+    options: [
+      Answer(answer: "Apple", isCorrect: true),
+      Answer(answer: "Samsung", isCorrect: true),
+      Answer(answer: "Bird", isCorrect: false),
+      Answer(answer: "Fish", isCorrect: false),
+    ],
+  ),
+];
+List<QuizModel> solutions = [];
+double rightAnswersCount = 0;
+double wrongAnswersCount = 0;
+double score = 0;
+double calculateScore() {
+  return rightAnswersCount / quiz.length;
+}
 
 class QuizScreen extends StatelessWidget {
   QuizScreen({super.key});

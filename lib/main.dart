@@ -16,56 +16,11 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       theme: ThemeData(fontFamily: 'DMSans'),
-      home: LeaderboardScreen(),
+      home: QuizScreen(),
     );
   }
 }
 
-List<QuizModel> quiz = [
-  QuizModel(
-    question: "What is Your favorite Color ?",
-    options: [
-      Answer(answer: "Red", isCorrect: true),
-      Answer(answer: "Blue", isCorrect: true),
-      Answer(answer: "Green", isCorrect: false),
-      Answer(answer: "Yellow", isCorrect: false),
-    ],
-  ),
-  QuizModel(
-    question: "What is Your favorite Animal ?",
-    options: [
-      Answer(answer: "Dog", isCorrect: false),
-      Answer(answer: "Cat", isCorrect: false),
-      Answer(answer: "Bird", isCorrect: true),
-      Answer(answer: "Fish", isCorrect: false),
-    ],
-  ),
-  QuizModel(
-    question: "What is Your favorite Brand ?",
-    options: [
-      Answer(answer: "Apple", isCorrect: true),
-      Answer(answer: "Samsung", isCorrect: true),
-      Answer(answer: "Bird", isCorrect: false),
-      Answer(answer: "Fish", isCorrect: false),
-    ],
-  ),
-  QuizModel(
-    question: "What is Your favorite Brand ?",
-    options: [
-      Answer(answer: "Apple", isCorrect: true),
-      Answer(answer: "Samsung", isCorrect: true),
-      Answer(answer: "Bird", isCorrect: false),
-      Answer(answer: "Fish", isCorrect: false),
-    ],
-  ),
-];
-List<QuizModel> solutions = [];
-double rightAnswersCount = 0;
-double wrongAnswersCount = 0;
-double score = 0;
-double calculateScore() {
-  return rightAnswersCount / quiz.length;
-}
 
 // class ScorePage extends StatelessWidget {
 //   const ScorePage({super.key});

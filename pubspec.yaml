@@ -28,6 +28,7 @@ environment:
 # the latest version available on pub.dev. To see which dependencies have newer
 # versions available, run `flutter pub outdated`.
 dependencies:
+
   flutter:
     sdk: flutter
 
@@ -35,6 +36,7 @@ dependencies:
   # Use with the CupertinoIcons class for iOS style icons.
   cupertino_icons: ^1.0.8
   share_plus: ^11.1.0
+  dio: ^5.9.0
 
 dev_dependencies:
   flutter_test:
@@ -61,7 +63,16 @@ flutter:
   # To add assets to your application, add an assets section, like this:
   assets:
     - assets/images/Plugin/thunderbolt 1.png
-    - assets/images/image1.jpg
+    - assets/images/users/image0.jpg
+    - assets/images/users/image1.jpg
+    - assets/images/users/image2.jpg
+    - assets/images/users/image3.jpg
+    - assets/images/users/image4.jpg
+    - assets/images/users/image5.jpg
+    - assets/images/users/image6.jpg
+    - assets/images/users/image7.jpg
+    - assets/images/users/image18.jpg
+
   #   - images/a_dot_ham.jpeg
 
   # An image asset can refer to one or more resolution-specific "variants", see
