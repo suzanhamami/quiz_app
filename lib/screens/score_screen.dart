@@ -72,6 +72,7 @@ class _ScoreScreenState extends State<ScoreScreen> {
                         child: IconButton(
                           onPressed: () {
                             Navigator.pop(context);
+                            
                           },
                           icon: Icon(
                             Icons.arrow_back,
@@ -101,7 +102,7 @@ class _ScoreScreenState extends State<ScoreScreen> {
                         child: Transform.rotate(
                           angle: 0.03,
                           child: Container(
-                            // padding: EdgeInsets.only(top: ),s
+                            // padding: EdgeInsets.only(top: ),
                             decoration: BoxDecoration(
                               shape: BoxShape.circle,
                               color: Color(0xFFFFFFFF),
@@ -194,7 +195,7 @@ class _ScoreScreenState extends State<ScoreScreen> {
                             Padding(
                               padding: const EdgeInsets.only(left: 8.0),
                               child: Text(
-                                "● ${quiz.length}",
+                               "● ${quiz.length}",
                                 style: TextStyle(
                                   color: Color(0xFF8D376F),
                                   fontSize: 20,

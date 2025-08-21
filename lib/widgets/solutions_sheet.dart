@@ -6,21 +6,21 @@ class SolutionsSheet extends StatelessWidget {
   ScrollController scrollController;
   SolutionsSheet({super.key, required this.scrollController});
 
-  String answersToString(int index) {
-    List<String> answers = [];
-    String listOfAnswers = "";
-    for (int i = 0; i < solutions[index].options.length; i++) {
-      var element = solutions[index].options[i];
-      answers.add(element.answer);
-      if (i == solutions[index].options.length - 1) {
-        listOfAnswers += element.answer + ".";
-      } else {
-        listOfAnswers += element.answer + ", ";
-      }
-    }
+  // String answersToString(int index) {
+  //   List<String> answers = [];
+  //   String listOfAnswers = "";
+  //   for (int i = 0; i < solutions[index].answers.length; i++) {
+  //     var element = solutions[index].answers[i];
+  //     answers.add(element);
+  //     if (i == solutions[index].answers.length - 1) {
+  //       listOfAnswers += element+ ".";
+  //     } else {
+  //       listOfAnswers += element + ", ";
+  //     }
+  //   }
 
-    return listOfAnswers;
-  }
+  //   return listOfAnswers;
+  // }
 
   @override
   Widget build(BuildContext context) {
@@ -57,7 +57,7 @@ class SolutionsSheet extends StatelessWidget {
               ),
               subtitle: Padding(
                 padding: const EdgeInsets.only(left: 15),
-                child: Text(answersToString(index)),
+                child: Text(solutions[index].correctAnswer),
               ),
             ),
           ),
