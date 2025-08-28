@@ -3,17 +3,6 @@ import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
 
-class QuizModel {
-  String question;
-  List<Answer> options;
-  QuizModel({required this.question, required this.options});
-}
-
-class Answer {
-  String answer;
-  bool isCorrect;
-  Answer({required this.answer, required this.isCorrect});
-}
 
 class Quiz {
   final String question;
@@ -51,11 +40,6 @@ class Quiz {
   }
 
   factory Quiz.fromMap(Map<String, dynamic> map) {
-    // List<String> answers1 = [];
-    // for (var i = 0; i < map['answers'].length; i++) {
-    //   answers1.add(map['answers'][i]);
-    // }
-    // print()
     return Quiz(
       question: map['question'] as String,
       answers: List.generate(

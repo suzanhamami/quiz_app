@@ -5,59 +5,32 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:quizapp/main.dart';
 import 'package:quizapp/models/question.dart';
+import 'package:quizapp/screens/login_screen.dart';
 import 'package:quizapp/screens/score_screen.dart';
 import 'package:quizapp/services/quizservice.dart';
-import 'package:quizapp/widgets/background.dart';
 import 'package:quizapp/widgets/gradientcircle.dart';
 import 'package:quizapp/widgets/paiting_screen.dart';
 
-List<QuizModel> quiz = [
-  QuizModel(
-    question: "What is Your favorite Color ?",
-    options: [
-      Answer(answer: "Red", isCorrect: true),
-      Answer(answer: "Blue", isCorrect: true),
-      Answer(answer: "Green", isCorrect: false),
-      Answer(answer: "Yellow", isCorrect: false),
-    ],
-  ),
-  QuizModel(
-    question: "What is Your favorite Animal ?",
-    options: [
-      Answer(answer: "Dog", isCorrect: false),
-      Answer(answer: "Cat", isCorrect: false),
-      Answer(answer: "Bird", isCorrect: true),
-      Answer(answer: "Fish", isCorrect: false),
-    ],
-  ),
-  QuizModel(
-    question: "What is Your favorite Brand ?",
-    options: [
-      Answer(answer: "Apple", isCorrect: true),
-      Answer(answer: "Samsung", isCorrect: true),
-      Answer(answer: "Bird", isCorrect: false),
-      Answer(answer: "Fish", isCorrect: false),
-    ],
-  ),
-  QuizModel(
-    question: "What is Your favorite Brand ?",
-    options: [
-      Answer(answer: "Apple", isCorrect: true),
-      Answer(answer: "Samsung", isCorrect: true),
-      Answer(answer: "Bird", isCorrect: false),
-      Answer(answer: "Fish", isCorrect: false),
-    ],
-  ),
-];
+QuizService quizService = QuizService();
 List<Solution> solutions = [];
 double rightAnswersCount = 0;
 double wrongAnswersCount = 0;
 double score = 0;
 
-class QuizScreen extends StatelessWidget {
+class QuizScreen extends StatefulWidget {
   QuizScreen({super.key});
-  List<bool> pagetracker = [];
+
+  @override
+  State<QuizScreen> createState() => _QuizScreenState();
+}
+
+class _QuizScreenState extends State<QuizScreen> {
+  List<bool?> pagetracker = [];
+
   PageController controller = PageController();
+
+  int temp = 0;
+
   double calculateScore(AsyncSnapshot<List<Quiz>> snapshot) {
     return getRightAnswersCount() / snapshot.data!.length;
   }
@@ -65,14 +38,21 @@ class QuizScreen extends StatelessWidget {
   double getRightAnswersCount() {
     double rightAnswersCount = 0;
     for (var element in pagetracker) {
-      if (element) {
+      if (element == true) {
         rightAnswersCount++;
-      }
-      else {
-        wrongAnswersCount++;
       }
     }
     return rightAnswersCount;
+  }
+
+  double getWrongAnswersCount() {
+    double wrongAnswersCount = 0;
+    for (var element in pagetracker) {
+      if (element == false) {
+        wrongAnswersCount++;
+      }
+    }
+    return wrongAnswersCount;
   }
 
   void isLastQuestion({
@@ -90,7 +70,7 @@ class QuizScreen extends StatelessWidget {
     AsyncSnapshot<List<Quiz>> snapshot,
   ) {
     rightAnswersCount = getRightAnswersCount();
-    wrongAnswersCount = snapshot.data!.length - getRightAnswersCount();
+    wrongAnswersCount = getWrongAnswersCount();
     score = calculateScore(snapshot);
     Navigator.push(
       context,
@@ -99,32 +79,35 @@ class QuizScreen extends StatelessWidget {
   }
 
   // Background(),
-  // Positioned.fill(
-  //   child: BackdropFilter(
-  //     filter: ImageFilter.blur(sigmaX: 50, sigmaY: 50),
-  //     child: Container(color: Colors.transparent),
-  //   ),
-  // ),
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: FutureBuilder(
-        future: QuizService().getQuizes(),
+        future: quizService.getQuizes(),
         builder: (context, snapshot) {
           if (snapshot.hasData) {
+            if (pagetracker.length < snapshot.data!.length) {
+              pagetracker = List.filled(snapshot.data!.length, null);
+            }
             return PageView.builder(
               physics: NeverScrollableScrollPhysics(),
               controller: controller,
               itemCount: snapshot.data!.length,
               onPageChanged: (value) {
-                if (controller.page! > value) {
-                  pagetracker.removeLast();
-                  getRightAnswersCount();
+                setState(() {
+                  if (temp > value) {
+                    pagetracker[value] = null;
+                    // pagetracker.removeLast();
+                    getRightAnswersCount();
+                    getWrongAnswersCount();
+                    // print(pagetracker);
+                  }
+                  //   getRightAnswersCount();
+                  //   getWrongAnswersCount();
+                  temp = value;
                   print(pagetracker);
-                } else {
-                  getRightAnswersCount();
-                  print(pagetracker);
-                }
+                  // }
+                });
               },
               itemBuilder: (context, index) => Scaffold(
                 body: PaitingScreen(
@@ -156,11 +139,10 @@ class QuizScreen extends StatelessWidget {
                           ),
                         ),
                       ),
-
                       Column(
                         mainAxisAlignment: MainAxisAlignment.end,
                         children: [
-                          if (controller.hasClients && controller.page?.round() == 0)
+                          index != 0 ?
                             Row(
                               children: [
                                 Padding(
@@ -176,6 +158,27 @@ class QuizScreen extends StatelessWidget {
                                       Icons.arrow_back,
                                       color: Color(0xFFF3BD6B),
                                     ),
+                                  ),
+                                ),
+                              ],
+                            )
+                          :
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.end,
+                              children: [
+                                IconButton(
+                                  onPressed: () {
+                                    Navigator.pushReplacement(
+                                      context,
+                                      MaterialPageRoute(
+                                        builder: (context) => LoginScreen(),
+                                      ),
+                                    );
+                                    tokenStorage.clear();
+                                  },
+                                  icon: Icon(
+                                    Icons.logout,
+                                    color: Color(0xFFF3BD6B),
                                   ),
                                 ),
                               ],
@@ -261,8 +264,7 @@ class QuizScreen extends StatelessWidget {
                                             //   Color(0xFFD05A04),
                                             // ),
                                             value:
-                                                snapshot.data!.length -
-                                                    getRightAnswersCount() /
+                                                getWrongAnswersCount() /
                                                 snapshot.data!.length,
                                             // minHeight: 8,
                                             borderRadius: BorderRadius.circular(
@@ -278,11 +280,9 @@ class QuizScreen extends StatelessWidget {
                                       ),
 
                                       Text(
-                                        (snapshot.data!.length -
-                                                    getRightAnswersCount()) <
-                                                9
-                                            ? '0${(snapshot.data!.length - getRightAnswersCount()).toInt()}'
-                                            : '${(snapshot.data!.length - getRightAnswersCount()).toInt()}',
+                                        getWrongAnswersCount() < 9
+                                            ? '0${getWrongAnswersCount().toInt()}'
+                                            : '${getWrongAnswersCount().toInt()}',
                                         style: TextStyle(
                                           color: Color(0xFFD05A04),
                                           fontSize: 14,
@@ -323,48 +323,56 @@ class QuizScreen extends StatelessWidget {
                               itemCount: snapshot.data![index].answers.length,
                               itemBuilder: (context, ind) => InkWell(
                                 onTap: () {
-                                  if (int.parse(
-                                        snapshot.data![index].indexOfCorrect,
-                                      ) ==
-                                      ind) {
-                                    pagetracker.add(true);
-                                    // answersCounter();
+                                  setState(() {
+                                    if (int.parse(
+                                          snapshot.data![index].indexOfCorrect,
+                                        ) ==
+                                        ind) {
+                                      pagetracker[index] = true;
+                                      // answersCounter();
 
-                                    ScaffoldMessenger.of(context).showSnackBar(
-                                      SnackBar(
-                                        behavior: SnackBarBehavior.floating,
-                                        backgroundColor: Colors.green,
-                                        content: Text("Yayyyyyyyy ! 😊"),
-                                        duration: Duration(seconds: 3),
-                                      ),
-                                    );
-                                  } else {
-                                    pagetracker.add(false);
-                                    // answersCounter();
+                                      ScaffoldMessenger.of(
+                                        context,
+                                      ).showSnackBar(
+                                        SnackBar(
+                                          behavior: SnackBarBehavior.floating,
+                                          backgroundColor: Colors.green,
+                                          content: Text("Yayyyyyyyy ! 😊"),
+                                          duration: Duration(seconds: 3),
+                                        ),
+                                      );
+                                    } else {
+                                      pagetracker[index] = false;
+                                      // answersCounter();
 
-                                    ScaffoldMessenger.of(context).showSnackBar(
-                                      SnackBar(
-                                        behavior: SnackBarBehavior.floating,
-                                        backgroundColor: Colors.red,
-                                        content: Text("Sorry You Screwed Up !"),
-                                        duration: Duration(seconds: 6),
-                                      ),
-                                    );
-                                    solutions.add(
-                                      Solution(
-                                        question:
-                                            snapshot.data![index].question,
-                                        correctAnswer:
-                                            snapshot
-                                                .data![index]
-                                                .answers[int.parse(
+                                      ScaffoldMessenger.of(
+                                        context,
+                                      ).showSnackBar(
+                                        SnackBar(
+                                          behavior: SnackBarBehavior.floating,
+                                          backgroundColor: Colors.red,
+                                          content: Text(
+                                            "Sorry You Screwed Up !",
+                                          ),
+                                          duration: Duration(seconds: 6),
+                                        ),
+                                      );
+                                      solutions.add(
+                                        Solution(
+                                          question:
+                                              snapshot.data![index].question,
+                                          correctAnswer:
                                               snapshot
                                                   .data![index]
-                                                  .indexOfCorrect,
-                                            )],
-                                      ),
-                                    );
-                                  }
+                                                  .answers[int.parse(
+                                                snapshot
+                                                    .data![index]
+                                                    .indexOfCorrect,
+                                              )],
+                                        ),
+                                      );
+                                    }
+                                  });
                                   controller.nextPage(
                                     duration: Duration(seconds: 2),
                                     curve: Curves.bounceOut,

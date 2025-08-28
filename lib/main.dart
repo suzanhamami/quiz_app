@@ -1,11 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:quizapp/models/question.dart';
 import 'package:quizapp/screens/leaderboard_screen.dart';
+import 'package:quizapp/screens/login_screen.dart';
 import 'package:quizapp/screens/quiz_screen.dart';
 import 'package:quizapp/screens/score_screen.dart';
-import 'package:quizapp/widgets/background.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
-void main() {
+late SharedPreferences tokenStorage;
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  tokenStorage = await SharedPreferences.getInstance();
   runApp(MyApp());
 }
 
@@ -16,34 +20,8 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       theme: ThemeData(fontFamily: 'DMSans'),
-      home: QuizScreen(),
+      home: tokenStorage.getString("token")==null ? LoginScreen() : QuizScreen(),
+      debugShowCheckedModeBanner: false,
     );
   }
 }
-
-
-// class ScorePage extends StatelessWidget {
-//   const ScorePage({super.key});
-
-  
-
-//   @override
-//   Widget build(BuildContext context) {
-//     return Scaffold(
-//       body: Column(
-//         mainAxisAlignment: MainAxisAlignment.center,
-//         children: [
-//           Text("Your score is: $rightAnswersCount "),
-//           ListView.builder(
-//             shrinkWrap: true,
-//             itemCount: solutions.length,
-//             itemBuilder: (context, index) => ListTile(
-//               title: Text(solutions[index].question),
-//               subtitle: Text(answersToString(index).toString()),
-//             ),
-//           ),
-//         ],
-//       ),
-//     );
-//   }
-// }

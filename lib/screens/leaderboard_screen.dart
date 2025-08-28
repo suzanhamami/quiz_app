@@ -114,7 +114,6 @@ List<Scores> scores = [
   ),
 ];
 
-
 class LeaderboardScreen extends StatefulWidget {
   const LeaderboardScreen({super.key});
 
@@ -227,7 +226,9 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
                 SegmentedButton<Calendar>(
                   style: ButtonStyle(
                     padding: WidgetStatePropertyAll(EdgeInsets.all(0)),
+                    side: WidgetStatePropertyAll(BorderSide.none),
                   ),
+
                   showSelectedIcon: false,
                   segments: <ButtonSegment<Calendar>>[
                     ButtonSegment(
@@ -265,9 +266,9 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
                   mainAxisAlignment: MainAxisAlignment.center,
                   crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
-                    TopThreePlaces(place: 2, height: 140, points: 410),
-                    TopThreePlaces(place: 1, height: 200, points: 430),
-                    TopThreePlaces(place: 3, height: 100, points: 390),
+                    TopThreePlaces(index: 1, height: 140),
+                    TopThreePlaces(index: 0, height: 200),
+                    TopThreePlaces(index: 2, height: 100),
                   ],
                 ),
                 Container(
@@ -293,11 +294,7 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
                         ),
                       ),
                       Divider(color: const Color.fromRGBO(255, 255, 255, 0.5)),
-                      Container(
-                        height: 65,
-                        // alignment: Alignment.center,
-                        child: LeaderboardRow(index: 14),
-                      ),
+                      Container(height: 65, child: LeaderboardRow(index: 14)),
                     ],
                   ),
                 ),
@@ -371,20 +368,14 @@ class LeaderboardRow extends StatelessWidget {
 
 class TopThreePlaces extends StatelessWidget {
   double height;
-  int place;
-  int points;
-  TopThreePlaces({
-    super.key,
-    required this.height,
-    required this.place,
-    required this.points,
-  });
+  int index;
+  TopThreePlaces({super.key, required this.index, required this.height});
 
   @override
   Widget build(BuildContext context) {
     return Column(
       children: [
-        CircleAvatar(child: Icon(Icons.person)),
+        CircleAvatar(backgroundImage: Image.asset(scores[index].picture).image),
         Padding(padding: EdgeInsetsGeometry.symmetric(vertical: 5)),
         Container(
           height: height,
@@ -402,16 +393,15 @@ class TopThreePlaces extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(
-                "$place",
+                "${scores[index].place}",
                 style: TextStyle(
                   fontSize: 30,
                   fontWeight: FontWeight.w700,
                   color: Colors.white,
                 ),
               ),
-              // Padding(padding: EdgeInsetsGeometry.symmetric(vertical: 2)),
               Text(
-                "$points pt",
+                "${scores[index].points} pt",
                 style: TextStyle(
                   fontSize: 15,
                   fontWeight: FontWeight.w500,

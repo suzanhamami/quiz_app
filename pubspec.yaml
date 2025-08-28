@@ -37,6 +37,7 @@ dependencies:
   cupertino_icons: ^1.0.8
   share_plus: ^11.1.0
   dio: ^5.9.0
+  shared_preferences: ^2.5.3
 
 dev_dependencies:
   flutter_test:
@@ -98,6 +99,15 @@ flutter:
           weight: 500
         - asset: assets/fonts/DMSans/static/DMSans-Bold.ttf
           weight: 700
+    - family: Inter
+      fonts:
+        - asset: assets/fonts/Inter/static/Inter_18pt-Light.ttf
+          weight: 300
+        - asset: assets/fonts/Inter/static/Inter_18pt-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/Inter/static/Inter_18pt-Bold.ttf
+          weight: 700
+
 
   #       - asset: fonts/Schyler-Italic.ttf
   #         style: italic
